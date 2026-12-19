@@ -2,12 +2,18 @@ name: haddock
 
 on: push
 
+permissions:
+  contents: write
+
 jobs:
   runHaddock:
     name: run haddock generation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: Cj-bc/generate-haddock-action@v0.1.4
+          # generate-haddock-action runs its own checkout with credentials;
+          # persisting them here too sends a duplicate Authorization header.
+          persist-credentials: false
+      - uses: Cj-bc/generate-haddock-action@760124ac7ead6c18c2ad7485c17f2a9f1752e2f7 # v0.1.4
